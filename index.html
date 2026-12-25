@@ -33,7 +33,7 @@ h=`<h1>البيع</h1><button data-a="ssale">📷 مسح الكود بالكام
 ${meds.map(m=>`<div class="c row"><span>${esc(m.name)}<br><small>متوفر ${m.qty} | ${m.price} ج.م</small></span><button data-a="plus" data-id="${m.id}" style="flex:0 0 50px">+</button></div>`).join('')}
 <h1>السلة</h1>${items.map(([m,q])=>`<div class="c row q"><span>${esc(m.name)}</span><button class="g" data-a="minus" data-id="${m.id}">-</button><b style="flex:0 0 30px;text-align:center">${q}</b><button data-a="plus" data-id="${m.id}">+</button></div>`).join('')||'<p>السلة فارغة.</p>'}${items.length?`<button data-a="sell">إتمام البيع: ${total} ج.م</button>`:''}`}
 if(tab==='exp')h='<h1>الصلاحية</h1>'+(meds.filter(m=>days(m)<=90).sort((a,b)=>days(a)-days(b)).map(m=>card(m)).join('')||'<p>مفيش أدوية قربت تنتهي.</p>');
-if(tab==='br')h='<h1>الفروع</h1>'+[...new Set(meds.map(m=>m.branch))].map(b=>{const l=meds.filter(m=>m.branch===b);return `<div class="c"><b>${esc(b)}</b><br>الأصناف: ${l.length} | الكمية: ${l.reduce((a,m)=>a+m.qty,0)}</div>`}).join('');
+if(tab==='br')h='<h1>الفروع</h1>'+([...new Set(meds.map(m=>m.branch))].map(b=>{const l=meds.filter(m=>m.branch===b);return `<details class="c"><summary><b>${esc(b)}</b><br>الأصناف: ${l.length} | الكمية: ${l.reduce((a,m)=>a+m.qty,0)} (اضغط للعرض)</summary>${l.map(m=>card(m)).join('')}</details>`}).join('')||'<p>مفيش فروع لسه. الفرع بيظهر أول ما تضيف دواء من «المخزون» وتكتب اسم الفرع في آخر خانة.</p>');
 $('m').innerHTML=h;
 $('n').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}" class="${k===tab?'on':''}">${v}</button>`).join('');
 }
